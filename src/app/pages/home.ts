@@ -23,14 +23,14 @@ import { I18n } from '../i18n';
           <span class="ipa">[{{ word.ipa }}]</span>
           <span class="respell">≈ {{ w.respell }}</span>
         </p>
-        <ol>@for (s of w.senses; track $index) { <li>{{ s }}</li> }</ol>
+        @for (s of w.senses; track $index) { <p class="sense">{{ s }}</p> }
       </aside>
     </section>
 
     <section class="panels" [attr.aria-label]="c.home.panels">
       @for (m of members; track $index) {
         <figure class="panel" tabindex="0">
-          @if (m.photo) { <img [src]="m.photo" [alt]="m.name + ', ' + i18n.tr(m.role)" /> } @else { <div class="ph"></div> }
+          @if (m.photo) { <img [src]="m.photo" [alt]="m.name + ', ' + i18n.tr(m.role)" [style.object-position]="m.pos" [style.transform]="m.zoom ? 'scale(' + m.zoom + ')' : null" /> } @else { <div class="ph"></div> }
           <figcaption><strong>{{ m.name }}</strong><span>{{ i18n.tr(m.role) }}</span></figcaption>
         </figure>
       }

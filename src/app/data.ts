@@ -20,8 +20,7 @@ const fr = {
     word: {
       respell: 'hèr-gueutt-li',
       senses: [
-        'Mot suisse-allemand désignant une petite bière de 2dl.',
-        'Quartet de jazz festif qui fait danser toute la Suisse. À consommer sans modération.',
+        'Mot suisse-allemand désignant une petite bière de 2dl.'
       ],
     },
   },
@@ -67,8 +66,7 @@ export const TEXT: Record<Lang, typeof fr> = {
       word: {
         respell: 'här-gött-li',
         senses: [
-          'Schweizerdeutsches Wort für ein kleines Bier von 2 dl.',
-          'Festliche Jazzband, die die ganze Schweiz zum Tanzen bringt. Ohne Mass zu geniessen.',
+          'Schweizerdeutsches Wort für ein kleines Bier von 2 dl.'
         ],
       },
     },
@@ -110,8 +108,7 @@ export const TEXT: Record<Lang, typeof fr> = {
       word: {
         respell: 'hair-gurt-lee',
         senses: [
-          'Swiss German word for a small 2 dl beer.',
-          'A festive jazz quartet that gets all of Switzerland dancing. Best enjoyed without moderation.',
+          'Swiss German word for a small 2 dl beer.'
         ],
       },
     },
@@ -143,12 +140,13 @@ export const TEXT: Record<Lang, typeof fr> = {
 /* ---------- Contenus en liste (musiciens, concerts, presse) ---------- */
 
 // photo : chemin dans public/images, par ex. '/images/matteo.jpg'. Laissez vide tant que vous n'avez pas la photo.
-export const MEMBERS: { name: string; role: L; photo?: string }[] = [
-  { name: 'Mattéo Bonvin', role: { fr: 'Trombone', de: 'Posaune', en: 'Trombone' } },
-  { name: 'Léo Pham', role: { fr: 'Guitare', de: 'Gitarre', en: 'Guitar' } },
-  { name: 'Wyclif Ruhumuliza', role: { fr: 'Batterie', de: 'Schlagzeug', en: 'Drums' } },
-  { name: 'Jean Démurger', role: { fr: 'Basson', de: 'Fagott', en: 'Bassoon' } },
+export const MEMBERS: { name: string; role: L; photo?: string; pos?: string; zoom?: number }[] = [
+  { name: 'Mattéo Bonvin', role: { fr: 'Trombone', de: 'Posaune', en: 'Trombone' }, photo: '/images/photos/matteo.webp', pos: '10% 50%', zoom: 1.8 },
+  { name: 'Léo Pham', role: { fr: 'Guitare', de: 'Gitarre', en: 'Guitar' }, photo: '/images/photos/leo.webp' },
+  { name: 'Wyclif Ruhumuliza', role: { fr: 'Batterie', de: 'Schlagzeug', en: 'Drums' }, photo: '/images/photos/clif.webp', pos: '70% 50%' },
+  { name: 'Jean Démurger', role: { fr: 'Basson', de: 'Fagott', en: 'Bassoon' }, photo: '/images/photos/hq.webp', pos: '90% 0%', zoom: 1.5 },
 ];
+
 
 // date au format AAAA-MM-JJ. Les concerts passés basculent seuls dans « Passés ».
 // Noms de salles et villes : pas de traduction nécessaire.
@@ -156,13 +154,24 @@ export const CONCERTS: { date: string; city: string; venue: string; url?: string
   // { date: '2027-03-12', city: 'Sion', venue: 'Nom de la salle', url: 'https://billetterie…' },
 ];
 
-const TO_FILL: L = { fr: 'Photo : à renseigner', de: 'Foto: noch einzutragen', en: 'Photo: to be added' };
+// Crédit photo : un seul endroit à modifier, utilisé partout sur le site
+export const CREDIT: L = {
+  fr: 'Photo © Romane Fauchère',
+  de: 'Foto © Romane Fauchère',
+  en: 'Photo © Romane Fauchère',
+};
+
+export const CREDIT2: L = {
+  fr: '',
+  de: '',
+  en: '',
+};
 
 export const PRESS_PHOTOS: { src?: string; alt: L; credit: L }[] = [
-  { alt: { fr: 'Le quartet sur scène', de: 'Das Quartett auf der Bühne', en: 'The quartet on stage' }, credit: TO_FILL },
-  { alt: { fr: 'Portrait de groupe', de: 'Gruppenporträt', en: 'Group portrait' }, credit: TO_FILL },
-  { alt: { fr: 'Détail instruments', de: 'Detailaufnahme der Instrumente', en: 'Close-up of the instruments' }, credit: TO_FILL },
-  { alt: { fr: 'Le quartet en répétition', de: 'Das Quartett bei der Probe', en: 'The quartet rehearsing' }, credit: TO_FILL },
+  { src: '/images/photos/hq.webp', alt: { fr: 'HERRGÖTTLI QUARTET', de: 'HERRGÖTTLI QUARTET', en: 'HERRGÖTTLI QUARTET' }, credit: CREDIT },
+  { src: '/images/photos/miiparty.jpg', alt: { fr: 'Mii Party', de: 'Mii Party', en: 'Mii Party' }, credit: CREDIT },
+  { src: '/images/photos/repete.jpg', alt: { fr: 'En mode répète', de: 'Probe...', en: 'Rehearsal' }, credit: CREDIT },
+  { src: '/images/photos/miams.jpg', alt: { fr: 'Miams', de: 'Lecker', en: 'Miams' }, credit: CREDIT2 },
 ];
 
 export const DOCS: { title: L; file: string; note: L }[] = [
