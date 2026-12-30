@@ -10,8 +10,8 @@ import { I18n } from '../i18n';
 
       <h2 style="margin-top:3rem;font-size:2rem">{{ c.press.docs }}</h2>
       <div class="docs" style="margin-bottom:4rem">
-        @for (d of docs; track d.file) {
-          <a class="doc" [href]="d.file" download>
+        @for (d of docs; track d.title.fr) {
+          <a class="doc" [href]="i18n.tr(d.file)" download>
             <strong>{{ i18n.tr(d.title) }}</strong><span>{{ i18n.tr(d.note) }}</span>
           </a>
         }

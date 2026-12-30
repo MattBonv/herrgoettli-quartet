@@ -174,15 +174,22 @@ export const PRESS_PHOTOS: { src?: string; alt: L; credit: L }[] = [
   { src: '/images/photos/miams.jpg', alt: { fr: 'Miams', de: 'Lecker', en: 'Miams' }, credit: CREDIT2 },
 ];
 
-export const DOCS: { title: L; file: string; note: L }[] = [
+// Utilitaire : même fichier pour les trois langues (par exemple si le press kit n'existe qu'en une version)
+const same = (path: string): L => ({ fr: path, de: path, en: path });
+
+export const DOCS: { title: L; file: L; note: L }[] = [
   {
     title: { fr: 'Press kit', de: 'Presse-Kit', en: 'Press kit' },
-    file: '/press/herrgoettli-quartet-presskit.pdf',
+    file: same('/press/herrgoettli-quartet-presskit.pdf'),
     note: { fr: 'Biographie, visuels, contacts (PDF)', de: 'Biografie, Bilder, Kontakte (PDF)', en: 'Bio, images, contacts (PDF)' },
   },
   {
     title: { fr: 'Rider technique', de: 'Technical Rider', en: 'Tech rider' },
-    file: '/press/herrgoettli-quartet-techrider.pdf',
+    file: {
+      fr: '/press/TechRider_HQ_FR.pdf',
+      de: '/press/TechRider_HQ_DE.pdf',
+      en: '/press/TechRider_HQ_EN.pdf',
+    },
     note: { fr: 'Plan de scène et besoins techniques (PDF)', de: 'Bühnenplan und technische Anforderungen (PDF)', en: 'Stage plan and technical needs (PDF)' },
   },
 ];
